@@ -1,73 +1,41 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Publication Sure" width="100%">
+  <img src="assets/banner.png" width="100%" alt="publication-check">
 </p>
 
-<p align="center">
-  <img alt="Licence MIT" src="https://img.shields.io/badge/licence-MIT-2F5BFF?style=flat-square">
-  <img alt="Skill Claude" src="https://img.shields.io/badge/Claude-skill-060A14?style=flat-square">
-  <img alt="Version 2.1.0" src="https://img.shields.io/badge/version-2.1.0-8E9AB2?style=flat-square">
-</p>
+<h1 align="center">publication-check</h1>
 
-# publication-sure — Publication Sure
+<p align="center"><strong>One gate before your site goes live.</strong><br>Secrets, attack probes on a local copy, EU/French legal pages, then one verdict.</p>
 
-**La porte de sortie d'un site ou d'une app : elle teste vraiment, dit ce qu'elle n'a pas pu tester, et bloque la mise en ligne tant qu'un point reste ouvert.**
-*A real pre-launch gate for sites and apps: it tests, then says PASS or FAIL.*
+## ✦ What it checks
 
-## ✦ Ce que fait le skill
+| Area | What | How |
+|:---|:---|:---|
+| **Secrets** | Keys in code, build, served JavaScript and git history; published `.env`; source maps | Script |
+| **Security** | Headers, cookies, CORS, exposed files, XSS, error traces, admin routes, rate limit | Script, localhost only |
+| **Legal (EU / FR)** | Legal notice, privacy, consent, terms, withdrawal, mediator | Script |
+| **Quality** | Lighthouse 95+ on mobile, no broken link | Lighthouse, linkinator |
+| **Real use** | Forms, checkout, emails, database rules | Checklist with proof |
 
-| | |
-|---|---|
-| **Sécurité** | Clés secrètes dans le code, le build et l'historique git, `.env` et `.git` exposés, paquets inventés, en-têtes, cookies, CORS, sondes locales (XSS, admin ouvert, limite de tentatives). |
-| **Légal FR/UE** | Mentions légales, RGPD, cookies, CGV, rétractation, médiateur. |
-| **Qualité** | Lighthouse mobile et ordinateur, liens cassés, checklist de lancement, audit SEO. |
-| **Verdict** | PRÊT À PUBLIER, À CORRIGER ou BLOQUÉ, chaque point avec sa preuve ; ce qui n'a pas pu être testé est écrit. |
+The verdict is **READY**, **FIX FIRST** or **BLOCKED**, each point with its fix.
 
-## ✦ Installation
-
-**Télécharger** : bouton vert **Code → Download ZIP**, ou :
+## ✦ Install
 
 ```bash
-git clone https://github.com/horizonchapter/publication-sure.git
+npx skills add horizonchapter/publication-check
 ```
 
-**Claude Code** (pour tous tes projets) :
+Or download [publication-check.zip](publication-check.zip) and upload it in your Claude skills settings. On claude.ai the scripts cannot run on your computer: use it in Claude Code, Codex or another local agent.
 
-```bash
-cp -r publication-sure/skills/publication-sure ~/.claude/skills/
-```
+## ✦ Ask it
 
-**Claude (app et web)** : importe le fichier [`publication-sure.zip`](publication-sure.zip) dans les réglages des skills de Claude.
+| You say | It does |
+|:---|:---|
+| "Can I put this site online?" | Full check and verdict |
+| "Is my store legal?" | Legal block with `--ecommerce` |
+| "Can someone see my keys with F12?" | Served JavaScript and source maps |
 
-## ✦ Utilisation
+Needs Python 3 and Node. The scripts print their reports in French; the agent answers in your language. Not legal advice. Run it only on sites you own.
 
-- « Je peux mettre le site en ligne ? »
-- `python skills/publication-sure/scripts/scan_securite.py <source> --dist <build> --rapport securite.md`
+## ✦ License
 
-## ✦ Prérequis et limites
-
-Scripts en Python 3, sans dépendance. Le contrôle Lighthouse s'appuie sur `npx lighthouse` et `npx linkinator` (le script maison de l'auteur n'est pas fourni). Un pentest Strix ou un audit security-audit complet se lance à part : ce skill dit quand il s'impose. Les contrôles légaux visent la France et l'Union européenne et ne remplacent pas un avis juridique.
-
-## ✦ Crédits et licences
-
-Les skills Strix (Apache-2.0) et security-audit sont **appelés, jamais recopiés** : aucun de leurs textes n'est dans ce dépôt.
-
-## ✦ Structure
-
-```
-publication-sure/
-├── skills/publication-sure/
-│   ├── SKILL.md
-│   ├── CHANGELOG.md
-│   ├── references/checklist-lancement.md
-│   └── scripts/            scan_securite.py, sondes_site.py, controle_legal.py
-├── publication-sure.zip
-└── assets/             bannière
-```
-
-## ✦ Voir aussi
-
-[design-horizon](https://github.com/horizonchapter/design-horizon) · [memoire-relais](https://github.com/horizonchapter/memoire-relais) · [pdf-sobre](https://github.com/horizonchapter/pdf-sobre) · [decision-business](https://github.com/horizonchapter/decision-business) · [skill-booster](https://github.com/horizonchapter/skill-booster) · [clearmind](https://github.com/horizonchapter/clearmind)
-
-## ✦ Licence
-
-[MIT](LICENSE). Historique des versions : [CHANGELOG](CHANGELOG.md).
+[MIT](LICENSE)
