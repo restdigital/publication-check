@@ -1,4 +1,4 @@
-# Contribuer à publication-sure
+# Contribuer à publication-check
 
 Les idées et corrections sont bienvenues.
 
