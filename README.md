@@ -21,7 +21,7 @@ The verdict is **READY**, **FIX FIRST** or **BLOCKED**, each point with its fix.
 ## ✦ Install
 
 ```bash
-npx skills add horizonchapter/publication-check
+npx skills add restdot/publication-check
 ```
 
 Or download [publication-check.zip](publication-check.zip) and upload it in your Claude skills settings. On claude.ai the scripts cannot run on your computer: use it in Claude Code, Codex or another local agent.
