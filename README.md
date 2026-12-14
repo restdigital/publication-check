@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="assets/banner.png" width="100%" alt="publication-check">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.svg">
+    <img src="assets/logo-dark.svg" width="240" alt="publication-check">
+  </picture>
 </p>
 
 <h1 align="center">publication-check</h1>
